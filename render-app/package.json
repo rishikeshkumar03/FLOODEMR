@@ -1,0 +1,15 @@
+{
+  "name": "floodguard-relief-network",
+  "version": "2.0.0",
+  "description": "FloodGuard Relief Network — Full-stack Node.js + Express emergency SOS, live rescue map, donor coordination, and Telegram group alerting platform.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

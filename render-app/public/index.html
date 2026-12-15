@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1D4ED8" />
+  <title>FloodGuard Relief Network — Emergency SOS &amp; Donor Aid</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#section-sos" class="skip-link">Skip to Emergency SOS</a>
+
+  <div id="app-header"></div>
+
+  <main id="main-content" class="main-container">
+    <!-- ===================================================================
+         SECTION 1: Victim One-Click SOS Card (Completely Login-Free)
+         =================================================================== -->
+    <section id="section-sos" class="page-section" aria-labelledby="hero-heading">
+      <div class="hero-banner-card">
+        <div>
+          <h1 id="hero-heading" class="hero-heading" data-i18n="heroTitle">
+            FLOOD RELIEF — SEND LOCATION TO NEAREST HELP
+          </h1>
+          <p class="hero-subtitle" data-i18n="heroSubtitle">
+            Instant GPS distress reporting, live cross-device dispatch &amp; Telegram rescue alerts
+          </p>
+        </div>
+        <a href="dashboard.html" class="btn btn-cobalt-soft" style="white-space:nowrap;" data-i18n="navDashboardCta">
+          Open Live Rescue Dashboard &rarr;
+        </a>
+      </div>
+
+      <div class="grid-2" style="align-items: start;">
+        <!-- Left Card: Login-Free Instant SOS Form -->
+        <article class="card" aria-labelledby="sos-title">
+          <div class="card-header">
+            <div>
+              <h2 id="sos-title" class="section-title" data-i18n="sosTitle">Instant SOS Form</h2>
+              <p class="section-subtitle" data-i18n="sosDesc">
+                No login required. Your GPS location is captured automatically. Select needs and dispatch SOS immediately.
+              </p>
+            </div>
+            <span class="badge badge-urgent" aria-live="polite">
+              <span data-i18n="autoSeverityLabel">Auto-Priority:</span>
+              <strong id="auto-severity-badge" style="margin-left:0.25rem;" data-i18n="severityUrgent">Urgent</strong>
+            </span>
+          </div>
+
+          <form id="sos-form" novalidate>
+            <!-- Auto-GPS Capture & Refresh -->
+            <div class="gps-box mb-2">
+              <div class="gps-row">
+                <div>
+                  <div class="form-label" data-i18n="gpsHeading">Live GPS Location</div>
+                  <div id="gps-status-text" style="font-size:0.84rem; font-weight:700;" data-i18n="gpsDetecting">
+                    Detecting GPS location...
+                  </div>
+                </div>
+                <button type="button" id="btn-refresh-gps" class="btn btn-cobalt-soft btn-sm">
+                  &#x1F4CD; <span data-i18n="btnRefreshGps">Refresh GPS</span>
+                </button>
+              </div>
+              <div class="gps-row">
+                <span id="gps-coords-display" class="gps-coords-pill">12.97160, 77.59460</span>
+              </div>
+              <div class="grid-2" style="gap:0.65rem;">
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="sos-lat" data-i18n="latitudeLabel">Latitude</label>
+                  <input id="sos-lat" type="number" step="any" class="form-control" required />
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label" for="sos-lng" data-i18n="longitudeLabel">Longitude</label>
+                  <input id="sos-lng" type="number" step="any" class="form-control" required />
+                </div>
+              </div>
+            </div>
+
+            <!-- Victim Name & Mobile Number -->
+            <div class="grid-2" style="gap:0.75rem;">
+              <div class="form-group">
+                <label class="form-label" for="sos-victim-name" data-i18n="victimNameLabel">Victim Name</label>
+                <input
+                  id="sos-victim-name"
+                  type="text"
+                  class="form-control"
+                  data-i18n-placeholder="victimNamePlaceholder"
+                  placeholder="Your name (or family head)"
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="sos-mobile" data-i18n="mobileLabel">Mobile Number</label>
+                <input
+                  id="sos-mobile"
+                  type="tel"
+                  class="form-control"
+                  data-i18n-placeholder="mobilePlaceholder"
+                  placeholder="10-digit mobile number"
+                />
+              </div>
+            </div>
+
+            <!-- People Stranded Counter -->
+            <div class="form-group">
+              <label class="form-label" for="sos-people" data-i18n="peopleCountLabel">People Stranded</label>
+              <div class="stepper-wrap">
+                <button type="button" id="people-dec" class="stepper-btn" aria-label="Decrease people count">-</button>
+                <input id="sos-people" type="number" min="1" max="500" value="1" class="form-control stepper-input" required />
+                <button type="button" id="people-inc" class="stepper-btn" aria-label="Increase people count">+</button>
+              </div>
+            </div>
+
+            <!-- Quick Need Selection Pills -->
+            <div class="form-group">
+              <span class="form-label" data-i18n="needsHeading">Quick Need Selection</span>
+              <div class="needs-grid" role="group" aria-label="Immediate Flood Needs">
+                <label class="need-card" data-tier="critical">
+                  <input type="checkbox" name="sos-need" value="Boat Rescue" />
+                  <span class="need-icon" aria-hidden="true">&#x1F6A4;</span>
+                  <span class="need-title" data-i18n="needBoat">Boat Rescue</span>
+                  <span class="need-priority-hint" data-i18n="priorityCriticalHint">Priority: Critical</span>
+                </label>
+
+                <label class="need-card" data-tier="critical">
+                  <input type="checkbox" name="sos-need" value="Medicine" />
+                  <span class="need-icon" aria-hidden="true">&#x1F48A;</span>
+                  <span class="need-title" data-i18n="needMedicine">Medicine</span>
+                  <span class="need-priority-hint" data-i18n="priorityCriticalHint">Priority: Critical</span>
+                </label>
+
+                <label class="need-card" data-tier="urgent">
+                  <input type="checkbox" name="sos-need" value="Food" />
+                  <span class="need-icon" aria-hidden="true">&#x1F372;</span>
+                  <span class="need-title" data-i18n="needFood">Food</span>
+                  <span class="need-priority-hint" data-i18n="priorityUrgentHint">Priority: Urgent</span>
+                </label>
+
+                <label class="need-card" data-tier="urgent">
+                  <input type="checkbox" name="sos-need" value="Water" />
+                  <span class="need-icon" aria-hidden="true">&#x1F4A7;</span>
+                  <span class="need-title" data-i18n="needWater">Water</span>
+                  <span class="need-priority-hint" data-i18n="priorityUrgentHint">Priority: Urgent</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Custom Message Box -->
+            <div class="form-group">
+              <label class="form-label" for="sos-message" data-i18n="customMessageLabel">
+                Landmarks, Floor Level, or Urgent Medical Notes
+              </label>
+              <textarea
+                id="sos-message"
+                class="form-textarea"
+                data-i18n-placeholder="customMessagePlaceholder"
+                placeholder="Example: Near Central Market Bridge, 2nd floor terrace, 1 elderly diabetic patient..."
+              ></textarea>
+            </div>
+
+            <button type="submit" id="btn-send-sos" class="btn-sos" data-i18n="btnSendSos">
+              SEND LIVE SOS ALERT
+            </button>
+
+            <!-- Offline Cellular SMS Backup -->
+            <div class="sms-fallback-box mt-2">
+              <div style="display:flex; flex-direction:column; gap:0.25rem;">
+                <strong style="font-size:0.88rem; color:var(--text-primary);" data-i18n="smsBackupTitle">
+                  Offline Cellular SMS Backup (No Internet)
+                </strong>
+                <span style="font-size:0.8rem; color:var(--text-secondary);" data-i18n="smsBackupDesc">
+                  Standard phone SMS cannot reach Telegram or the web dashboard without internet. If offline, tap below to send your Name, Needs, People Count &amp; Google Maps GPS link via cellular SMS.
+                </span>
+              </div>
+              <a
+                id="btn-sms-fallback"
+                href="sms:+91XXXXXXXXXX"
+                class="btn btn-outline btn-sm"
+                style="white-space:nowrap;"
+                data-i18n="btnSendSms"
+              >
+                &#x1F4AC; Send via SMS (Offline Backup)
+              </a>
+            </div>
+          </form>
+
+          <!-- Immediate Confirmation & Dual-Delivery Status -->
+          <div id="sos-confirmation" class="hidden" aria-live="assertive">
+            <div class="alert-box alert-success">
+              <h3 style="margin:0 0 0.4rem;" data-i18n="sosSentTitle">SOS Signal Broadcasted Successfully!</h3>
+              <p style="margin:0 0 0.75rem;" data-i18n="sosSentBody">
+                Rescue teams have received your location. Stay on higher ground and keep your phone reachable.
+              </p>
+
+              <!-- Live Dual Delivery Confirmation Badges -->
+              <div id="sos-delivery-status" class="delivery-status-list mb-1"></div>
+
+              <div style="font-size:0.9rem; margin-bottom:0.55rem;">
+                <strong data-i18n="sosRequestIdLabel">SOS Reference ID</strong>:
+                <code id="confirmed-sos-id" style="font-weight:800; color:var(--resolved-dark);"></code>
+              </div>
+              <div id="confirmed-sos-meta" style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;"></div>
+
+              <div class="mt-2" style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                <a
+                  id="btn-confirm-sms-fallback"
+                  href="sms:+91XXXXXXXXXX"
+                  class="btn btn-outline btn-sm"
+                  data-i18n="btnSendSms"
+                >
+                  &#x1F4AC; Send via SMS (Offline Backup)
+                </a>
+              </div>
+            </div>
+
+            <h3 class="section-title" style="font-size:1.02rem; margin-bottom:0.6rem;" data-i18n="helplinesHeading">
+              Emergency Helplines &amp; Priority Guide
+            </h3>
+            <div id="confirm-helplines-grid" class="helpline-grid"></div>
+
+            <div class="mt-2" style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+              <button type="button" id="btn-send-another" class="btn btn-outline" data-i18n="btnSendAnother">
+                Send Another SOS Update
+              </button>
+              <a href="dashboard.html" class="btn btn-ngo" data-i18n="navDashboardCta">
+                Open Live Rescue Dashboard &rarr;
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right Card: Emergency Helplines & Priority Guide -->
+        <aside class="card" aria-labelledby="helplines-aside-title">
+          <div class="card-header">
+            <h2 id="helplines-aside-title" class="section-title" data-i18n="helplinesHeading">
+              Emergency Helplines &amp; Priority Guide
+            </h2>
+          </div>
+
+          <div id="quick-helplines-grid" class="helpline-grid"></div>
+
+          <div class="priority-guide-box">
+            <strong style="display:block; margin-bottom:0.55rem; color:var(--text-primary);" data-i18n="priorityGuideTitle">
+              Automatic Priority Tagging
+            </strong>
+            <ul style="margin:0; padding-left:1.1rem; display:grid; gap:0.5rem; font-size:0.88rem; color:var(--text-secondary);">
+              <li>
+                <span class="badge badge-critical" data-i18n="severityCritical">Critical</span>
+                <span data-i18n="priorityGuideCritical">Critical (Red) — Automatically set when Boat Rescue or Medicine is selected</span>
+              </li>
+              <li>
+                <span class="badge badge-urgent" data-i18n="severityUrgent">Urgent</span>
+                <span data-i18n="priorityGuideUrgent">Urgent (Orange) — Automatically set when only Food or Water is selected</span>
+              </li>
+              <li>
+                <span class="badge badge-resolved" data-i18n="severityResolved">Resolved</span>
+                <span data-i18n="priorityGuideResolved">Resolved (Teal) — Automatically applied once marked Rescued &amp; Verified by NGO staff</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="alert-box alert-info mt-2" style="margin-bottom:0; display:flex; flex-direction:column; gap:0.65rem;">
+            <strong data-i18n="ngoPortalCalloutTitle">NGO &amp; Rescue Staff Coordination</strong>
+            <span style="font-size:0.88rem;" data-i18n="ngoPortalCalloutDesc">
+              View incoming cross-device SOS alerts, live OpenStreetMap pins, and dispatch rescue teams from the Live Relief Dashboard.
+            </span>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <a href="dashboard.html" class="btn btn-ngo btn-sm" data-i18n="navDashboard">Live Rescue Dashboard</a>
+              <button type="button" class="btn btn-outline btn-sm js-open-auth-modal" data-i18n="btnSignInRegister">
+                NGO / Donor Sign In
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="app-footer"></div>
+  <div id="auth-modal-root"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/sos.js"></script>
+</body>
+</html>
